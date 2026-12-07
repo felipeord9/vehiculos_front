@@ -311,12 +311,13 @@ export default function Preoperational() {
           evidencia: evidence ? true : false,
           createdBy: user.username,
           firmaConductor: true,
+          novedades: newsToSend
         };
 
         // 3. Primero creamos el registro base
         createRecord(body)
           .then(({ data }) => {
-            // 4. Preparamos el FormData con los archivos adjuntos
+            /* // 4. Preparamos el FormData con los archivos adjuntos
             const f = new FormData();
             f.append("id", data.id);
             f.append("info", JSON.stringify(body));
@@ -398,7 +399,10 @@ export default function Preoperational() {
                   icon: "warning",
                   confirmButtonText: "Aceptar",
                 });
-              });
+              }); */
+              Swal.fire({
+                title: 'success'
+              })
           })
           .catch((err) => {
             setLoading(false);

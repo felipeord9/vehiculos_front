@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import AuthContext from "../../context/authContext";
 import { useNotifications } from "../../context/notificationContext";
 import { usePendientes } from "../../context/preOpePendContext";
+import { useMantePend } from "../../context/mantenimiendoContext";
 import { useVencimientos } from "../../context/vigenciaContext";
 import { MdPriceChange } from "react-icons/md";
 import { NavBarData } from "../../components/Navbar/NavbarData";
@@ -49,6 +50,11 @@ export default function Home() {
     setVencimientos,
     loadingVencimientos
   } = useVencimientos();
+
+  const {
+    mantenPend,
+    setMantePend,
+  } = useMantePend();
   
   const [showModalNotify, setShowModalNotify] = useState(false);
   
@@ -399,6 +405,21 @@ export default function Home() {
                             }}
                           >
                             {isMobile ? pendientes.length : `${pendientes.length} pendientes`}
+                          </span>
+                        )}
+                        {(module.path === "/maintenance" 
+                          && ready && mantenPend.length > 0 
+                          && (user.role === 'admin' || user.role === 'jefe')
+                        ) && (
+                          <span
+                            className="position-absolute top-0 end-0 m-2 badge rounded-pill bg-danger"
+                            style={{
+                              fontSize: "11px",
+                              padding: "7px 10px",
+                              zIndex: 2
+                            }}
+                          >
+                            {isMobile ? mantenPend.length : `${mantenPend.length} pendientes`}
                           </span>
                         )}
                       </div>

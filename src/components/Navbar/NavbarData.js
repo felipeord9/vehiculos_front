@@ -65,14 +65,14 @@ export const NavBarData = (user) => [
   {
     id: 5,
     title: "Mantenimiento",
-    path: '/mantenimiento',
+    path: '/maintenance',
     icon: <MdCarRepair />,
     cName: "nav-text",
     description: 'Supervisión Vehicular',
     type: 'native',
-    version: '0.0.0',
+    version: '1.0.0',
     active: true,
-    access: ['admin']
+    access: ['admin', 'jefe', 'usuario']
   },
   {
     id: 6,
